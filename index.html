@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뉴욕 크리스마스 여행</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel, festive but calm, read on a phone while walking
+   IDEA a subway line map: each day is a coloured route bullet, each stop a station
+   PICTURE winter skyline band at night with a lit tree and falling snow
+   COLOUR white ground, near-black ink, evergreen hero, subway colours per day
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT phone: hero, sticky day bullets, stop lists; wide: same column, max 720px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101312);--ink:light-dark(#121514,#eef1ef);--mute:light-dark(#5b6360,#a3aca8);--line:light-dark(#e3e7e5,#2a302d);--card:light-dark(#f4f6f5,#181d1b);--pine:#0e3a2d;--red:#c8102e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
+a{color:inherit}
+.hero{position:relative;background:var(--pine);color:#fff;overflow:hidden}
+.hero svg{display:block;width:100%;height:clamp(170px,36vw,260px)}
+.hero .tt{position:absolute;left:max(5vw,16px);top:18px;right:16px}
+.hero h1{margin:0;font-size:clamp(30px,8vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.hero p{margin:6px 0 0;font-size:15px;opacity:.9}
+.snow circle{animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(280px)}}
+@media(prefers-reduced-motion:reduce){.snow circle{animation:none}}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,12px);scrollbar-width:none;max-width:760px;margin:0 auto}
+nav .scroll::-webkit-scrollbar{display:none}
+nav a{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;font-size:13px;color:var(--mute);min-width:44px}
+.bul{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.bul.dk{color:#121514}
+nav a.on{color:var(--ink);font-weight:700}
+nav a.on .bul{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+main{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+.day{padding-top:28px}
+.dh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.dh .bul{width:52px;height:52px;font-size:20px;flex:none}
+.dh h2{margin:0;font-size:24px;line-height:1.15;letter-spacing:-.02em}
+.dh small{display:block;font-size:14px;color:var(--mute);font-weight:500;letter-spacing:0}
+.today{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--red);color:#fff;font-size:13px;vertical-align:3px}
+ol.stops{list-style:none;margin:0;padding:0;position:relative}
+ol.stops::before{content:"";position:absolute;left:25px;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--c)}
+.stop{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:10px 0}
+.dot{justify-self:center;margin-top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--c);z-index:1}
+.stop.food .dot,.stop.lp .dot{background:var(--c)}
+.tm{font-size:13px;color:var(--mute);white-space:nowrap}
+.nm{font-weight:700;font-size:17px;line-height:1.35}
+.tag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:6px;font-size:13px;font-weight:500;vertical-align:1px;white-space:nowrap}
+.tag.food{background:color-mix(in srgb,var(--red) 14%,transparent);color:light-dark(#a00d25,#ff8a9b)}
+.tag.lp{background:var(--ink);color:var(--bg)}
+.nt{font-size:15px;color:var(--mute);margin-top:2px}
+.map{display:flex;align-items:flex-start;gap:6px;margin-top:6px;padding:9px 12px;border-radius:10px;background:var(--card);text-decoration:none;font-size:14px;line-height:1.4;min-height:44px;overflow-wrap:anywhere}
+.map:active{transform:scale(.98)}
+.map svg{flex:none;width:16px;height:16px;margin-top:1px;fill:var(--red)}
+.map span{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+section.box{margin-top:40px;padding-top:24px;border-top:4px solid var(--ink)}
+section.box h2{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
+section.box>p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.grp{font-size:15px;font-weight:700;margin:20px 0 4px}
+.rec{padding:12px 0;border-bottom:1px solid var(--line)}
+.rec .nm{font-size:16px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+ul.chk input{width:22px;height:22px;accent-color:var(--red);flex:none}
+ul.chk label{flex:1}
+ul.chk b{font-weight:500;color:var(--mute);font-size:14px;white-space:nowrap}
+footer{max-width:760px;margin:0 auto;padding:20px max(4vw,16px) 48px;color:var(--mute);font-size:13px}
+@media(min-width:700px){.stop{grid-template-columns:52px 64px minmax(0,1fr)}.stop .tm{margin-top:3px}.stop .bd{grid-column:3}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2a20"/><stop offset="1" stop-color="#1b5a44"/></linearGradient></defs>
+<rect width="400" height="200" fill="url(#sky)"/>
+<g id="far" fill="#164a39"></g>
+<g id="near" fill="#0b2f24"></g>
+<g id="win" fill="#ffe9a8"></g>
+<g transform="translate(330 120)">
+<polygon points="0,-58 -26,0 26,0" fill="#0d6b3f"/><polygon points="0,-58 0,0 26,0" fill="#0a5532"/>
+<polygon points="0,-82 -18,-34 18,-34" fill="#12804b"/><polygon points="0,-82 0,-34 18,-34" fill="#0d6b3f"/>
+<rect x="-4" y="0" width="8" height="12" fill="#5a3a22"/>
+<polygon points="0,-92 3,-84 11,-84 5,-79 7,-71 0,-76 -7,-71 -5,-79 -11,-84 -3,-84" fill="#ffd54d"/>
+<g id="lights"></g>
+</g>
+<rect y="186" width="400" height="14" fill="#e9f1ee"/>
+<g class="snow" fill="#fff" id="snow"></g>
+</svg>
+<div class="tt"><h1>뉴욕 크리스마스 여행</h1><p>2026.12.19 (토) – 12.26 (토) · 7박 8일</p></div>
+</header>
+
+<nav><div class="scroll" id="nav"></div></nav>
+
+<main>
+<div id="days"></div>
+
+<section class="box" id="lp">
+<h2>LP 샵 · LP바</h2>
+<p>일정에 넣은 곳 말고도 동선이 맞으면 들르기 좋은 곳들이에요.</p>
+<div id="lplist"></div>
+</section>
+
+<section class="box" id="book">
+<h2>미리 예매할 것</h2>
+<p>체크한 항목은 이 휴대폰에 저장돼요.</p>
+<ul class="chk" id="chk"></ul>
+</section>
+</main>
+
+<footer>주소를 누르면 구글맵이 열려요. 장소 정보는 2026년 6월 기준이라 영업시간, 특히 12/24·25는 가기 전에 꼭 확인하세요.</footer>
+
+<script>
+{
+const P='<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const g=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const days=[
+{d:19,w:'토',c:'#EE352E',t:'도착 · 미드타운',s:[
+['오전','숙소에 짐 맡기기','체크인 전이면 짐만 맡기고 바로 나가요'],
+['점심',"Joe's Pizza",'뉴욕식 얇은 조각 피자. 치즈 한 조각이면 충분해요','1435 Broadway, New York, NY 10018','food'],
+['오후','그랜드 센트럴 터미널','메인 홀 천장 별자리, 실내 홀리데이 마켓','Grand Central Terminal, 89 E 42nd St, New York, NY 10017'],
+['오후','뉴욕 공립도서관','3층 로즈 열람실','New York Public Library, 476 5th Ave, New York, NY 10018'],
+['오후','브라이언트 파크 윈터 빌리지','크리스마스 마켓 상점과 링크 구경','Bryant Park Winter Village, New York, NY 10018'],
+['저녁',"Ellen's Stardust Diner",'직원들이 노래하는 다이너. 줄이 길면 스킵','1650 Broadway, New York, NY 10019','food'],
+['밤','타임스퀘어','해 진 뒤 전광판이 가장 화려해요','Times Square, New York, NY 10036']]},
+{d:20,w:'일',c:'#00933C',t:'첼시 · 허드슨야드',s:[
+['오전','첼시 플리 마켓','주말에만 열려요. 오전에 물건이 가장 많아요','Chelsea Flea, 29 W 25th St, New York, NY 10010'],
+['정오','베슬','입장 시간 예약제. 바로 옆 허드슨야드 몰도 구경','Vessel, 20 Hudson Yards, New York, NY 10001'],
+['오후','하이라인','허드슨야드에서 남쪽으로 걸어 내려가요 (약 40분)','The High Line, W 30th St & 10th Ave, New York, NY 10001'],
+['늦은 점심','Los Tacos No.1','첼시 마켓 안. 아도바다(양념 돼지) 타코 추천','75 9th Ave, New York, NY 10011','food'],
+['해질녘','리틀 아일랜드','강 위의 공원. 4시 반쯤 노을이 예뻐요','Little Island, Pier 55, W 13th St, New York, NY 10014'],
+['저녁',"John's of Bleecker Street",'1929년부터 이어온 화덕 피자. 한 판 단위 주문','278 Bleecker St, New York, NY 10014','food'],
+['밤','웨스트빌리지 → 워싱턴 스퀘어 파크','골목 산책 후 아치 아래 크리스마스 트리','Washington Square Park, New York, NY 10012']]},
+{d:21,w:'월',c:'#FF6319',t:'브루클린 · 네츠 경기',s:[
+['오전','브루클린 브리지 걷기','맨해튼 쪽에서 출발, 30~40분','Brooklyn Bridge Pedestrian Walkway, Centre St & Chambers St, New York, NY 10007'],
+['오전','덤보','맨해튼 브리지가 건물 사이로 보이는 포토스팟','Washington St & Water St, Brooklyn, NY 11201'],
+['점심',"Juliana's",'브루클린 대표 화덕 피자. 오픈 직후가 덜 붐벼요','19 Old Fulton St, Brooklyn, NY 11201','food'],
+['오후','브루클린 하이츠 프롬나드','맨해튼 스카이라인 전망 산책로','Brooklyn Heights Promenade, Brooklyn, NY 11201'],
+['해질녘','다이커 하이츠 크리스마스 조명','R선 86 St역에서 걸어서 약 15분. 16:30부터 조명이 켜져요','84th St & 11th Ave, Brooklyn, NY 11228'],
+['저녁',"Junior's",'경기 전 저녁, 치즈케이크가 유명. 빠듯하면 경기장 안에서','386 Flatbush Ave Ext, Brooklyn, NY 11201','food'],
+['저녁','바클레이스 센터 · 네츠 경기','티켓에서 시작 시간 확인','Barclays Center, 620 Atlantic Ave, Brooklyn, NY 11217'],
+['밤','Public Records (선택)','경기장에서 걸어서 15분. 음향 좋은 LP바','233 Butler St, Brooklyn, NY 11217','lp']]},
+{d:22,w:'화',c:'#0039A6',t:'미드타운 크리스마스',s:[
+['오전','모마 미술관','10:30 개장. 5층에 고흐 「별이 빛나는 밤」','MoMA, 11 W 53rd St, New York, NY 10019'],
+['점심','The Halal Guys','53가 원조 푸드카트. 치킨 & 라이스','W 53rd St & 6th Ave, New York, NY 10019','food'],
+['오후','록펠러 센터 트리 · 5번가 쇼윈도','Saks 백화점 외벽 라이트쇼는 해가 진 뒤','Rockefeller Center Christmas Tree, 45 Rockefeller Plaza, New York, NY 10111'],
+['16:00','탑 오브 더 락','일몰(16:30쯤) 전에 올라가 야경까지','Top of the Rock, 30 Rockefeller Plaza, New York, NY 10112'],
+['저녁','Joe Allen','브로드웨이 배우들 단골. 공연 전 식사','326 W 46th St, New York, NY 10036','food'],
+['저녁','뮤지컬 관람','예매한 극장 주소로 확인','Broadway Theater District, New York, NY 10036']]},
+{d:23,w:'수',c:'#FCCC0A',k:1,t:'센트럴 파크 · LP 쇼핑',s:[
+['오전','센트럴 파크 산책','59가 입구 → 더 몰 → 베데스다 분수 → 보우 브리지','Bethesda Fountain, Central Park, New York, NY 10024'],
+['오전','메트로폴리탄 미술관','10시 개장. 중세관의 나폴리 장식 크리스마스 트리','The Met, 1000 5th Ave, New York, NY 10028'],
+['점심',"Jacob's Pickles",'공원 서쪽. 프라이드 치킨 비스킷','509 Amsterdam Ave, New York, NY 10024','food'],
+['오후','Westsider Records','작고 오래된 중고 LP 가게','233 W 72nd St, New York, NY 10023','lp'],
+['간식','Levain Bakery','두툼한 쿠키. Westsider에서 두 블록','167 W 74th St, New York, NY 10023','food'],
+['오후','A1 Record Shop','소울 · 펑크 · 재즈 원판','439 E 6th St, New York, NY 10009','lp'],
+['오후','이스트빌리지 빈티지','Tokio 7(위탁 디자이너 중고)부터 둘러보기','Tokio 7, 83 E 7th St, New York, NY 10003'],
+['저녁','Veselka','70년 된 우크라이나 다이너. 피에로기','144 2nd Ave, New York, NY 10003','food'],
+['밤','Hi-Note','작은 오디오 바. 바 좌석에 혼자 앉기 편해요','Hi-Note, Avenue A, East Village, New York','lp']]},
+{d:24,w:'목',c:'#B933AD',t:'로어 맨해튼 · 크리스마스이브',s:[
+['오전','스태튼 아일랜드 페리','무료. 갈 때 오른쪽에 자유의 여신상. 왕복 약 1시간','Whitehall Terminal, 4 South St, New York, NY 10004'],
+['오전','월스트리트 · 황소상','증권거래소 앞 → 볼링 그린의 황소상','Charging Bull, Broadway & Morris St, New York, NY 10004'],
+['점심','Hudson Eats','브룩필드 플레이스 푸드홀. 허드슨강 뷰','Brookfield Place, 230 Vesey St, New York, NY 10281','food'],
+['오후','9/11 메모리얼 · 오큘러스','추모 연못 → 하얀 날개 모양의 오큘러스 역사','9/11 Memorial, 180 Greenwich St, New York, NY 10007'],
+['오후','소호 산책','캐스트아이언 건물 거리','Prince St & Broadway, New York, NY 10012'],
+['간식','Prince Street Pizza','페퍼로니 스퀘어 피자','27 Prince St, New York, NY 10012','food'],
+['해질녘','유니언 스퀘어 홀리데이 마켓','이브에는 일찍 닫을 수 있어요','Union Square Holiday Market, New York, NY 10003'],
+['저녁',"Carmine's",'이탈리안 패밀리 스타일. 이브 저녁은 꼭 예약','200 W 44th St, New York, NY 10036','food']]},
+{d:25,w:'금',c:'#6CBE45',t:'크리스마스 당일',s:[
+['오전','세인트 패트릭 대성당','크리스마스 아침 미사 분위기. 미사 중엔 조용히','St. Patrick\'s Cathedral, 5th Ave & E 50th St, New York, NY 10022'],
+['오전','5번가 쇼윈도 · 플라자 호텔','Saks → Bergdorf Goodman → 플라자 호텔 앞','The Plaza Hotel, 768 5th Ave, New York, NY 10019'],
+['점심',"Katz's Delicatessen",'크리스마스에도 문 여는 걸로 유명. 파스트라미 샌드위치','205 E Houston St, New York, NY 10002','food'],
+['오후','브라이언트 파크 윈터 빌리지','당일엔 단축 운영','Bryant Park Winter Village, New York, NY 10018'],
+['오후','메이시스 쇼윈도','가게는 닫아도 쇼윈도는 볼 수 있어요','Macy\'s Herald Square, 151 W 34th St, New York, NY 10001'],
+['저녁','Tavern on the Green','센트럴 파크 안, 크리스마스 장식 가득. 예약 필수','Tavern on the Green, Central Park West & W 67th St, New York, NY 10023','food'],
+['밤','라디오시티 크리스마스 스펙타큘러','당일 공연 확인. 끝나고 록펠러 트리 밤 풍경','Radio City Music Hall, 1260 6th Ave, New York, NY 10020']]},
+{d:26,w:'토',c:'#808183',t:'출발',s:[
+['오전','체크아웃','짐은 호텔에 맡겨 두기'],
+['오전','첼시 플리 마켓 (선택)','비행기 시간이 여유 있으면 마지막으로','Chelsea Flea, 29 W 25th St, New York, NY 10010'],
+['오후','공항으로','연말이라 공항 이동에 여유를 두세요']]}];
+const lp=[['레코드 샵',[
+['Rough Trade NYC','가장 큰 신보 매장. 화요일 록펠러 일정 중 들르기 좋아요','30 Rockefeller Plaza, New York, NY 10112'],
+['Academy Records','재즈 · 클래식 중고가 강해요','12 W 18th St, New York, NY 10011'],
+['Westsider Records','수요일 일정에 포함','233 W 72nd St, New York, NY 10023'],
+['A1 Record Shop','수요일 일정에 포함','439 E 6th St, New York, NY 10009'],
+['Generation Records','록 · 펑크 위주. 일요일 웨스트빌리지 근처','210 Thompson St, New York, NY 10012'],
+['Black Gold Records','커피와 레코드. 월요일 브루클린에서 여유 있으면','461 Court St, Brooklyn, NY 11231']]],
+['LP바 (혼자 가기 좋은 곳)',[
+['Eavesdrop','조용한 리스닝 바. 음악에 집중하기 가장 좋아요','674 Manhattan Ave, Brooklyn, NY 11222'],
+['Hi-Note','수요일 밤 일정에 포함','Hi-Note, Avenue A, East Village, New York'],
+['Public Records','월요일 경기 후 선택. 이른 시간은 조용해요','233 Butler St, Brooklyn, NY 11217'],
+['Tokyo Record Bar','일본식 LP바, 코스 · 예약제','127 MacDougal St, New York, NY 10012']]]];
+const chk=[['네츠 경기','12/21','보유'],['베슬 입장','12/20'],['뮤지컬','12/22'],['탑 오브 더 락 16:00','12/22'],['모마 미술관','12/22'],['메트로폴리탄 미술관','12/23'],["Carmine's 저녁",'12/24'],['Tavern on the Green 저녁','12/25'],['라디오시티 공연','12/25']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mapA=(name,addr,kind)=>addr?`<a class="map" href="${g(kind?name+', '+addr:addr)}" target="_blank" rel="noopener">${P}<span>${esc(addr)}</span></a>`:'';
+const tagH=k=>k==='food'?'<span class="tag food">식당</span>':k==='lp'?'<span class="tag lp">LP</span>':'';
+const now=new Date();const td=now.getFullYear()===2026&&now.getMonth()===11?now.getDate():0;
+document.getElementById('nav').innerHTML=days.map(x=>`<a href="#d${x.d}" data-d="${x.d}"><span class="bul${x.k?' dk':''}" style="background:${x.c}">${x.d}</span>${x.w}</a>`).join('')+`<a href="#lp"><span class="bul" style="background:var(--ink);color:var(--bg)">LP</span>추천</a><a href="#book"><span class="bul" style="background:var(--red)">✓</span>예매</a>`;
+document.getElementById('days').innerHTML=days.map(x=>`<section class="day" id="d${x.d}" style="--c:${x.c}">
+<div class="dh"><span class="bul${x.k?' dk':''}" style="background:${x.c}">${x.d}</span><h2>${esc(x.t)}${x.d===td?'<span class="today">오늘</span>':''}<small>12월 ${x.d}일 ${x.w}요일</small></h2></div>
+<ol class="stops">${x.s.map(([tm,nm,nt,ad,k])=>`<li class="stop ${k||''}"><span class="dot"></span><div class="tm">${esc(tm)}</div><div class="bd"><div class="nm">${esc(nm)}${tagH(k)}</div>${nt?`<div class="nt">${esc(nt)}</div>`:''}${mapA(nm,ad,k)}</div></li>`).join('')}</ol></section>`).join('');
+document.querySelectorAll('.stop').forEach(li=>{const tm=li.querySelector('.tm'),bd=li.querySelector('.bd');if(innerWidth<700){bd.prepend(tm)}});
+document.getElementById('lplist').innerHTML=lp.map(([h,l])=>`<div class="grp">${esc(h)}</div>`+l.map(([n,nt,a])=>`<div class="rec"><div class="nm">${esc(n)}</div><div class="nt">${esc(nt)}</div>${mapA(n,a,'lp')}</div>`).join('')).join('');
+let saved={};try{saved=JSON.parse(localStorage.getItem('nyc-chk')||'{}')}catch(e){}
+document.getElementById('chk').innerHTML=chk.map(([n,d,s],i)=>`<li><input type="checkbox" id="c${i}"${saved[i]||s?' checked':''}><label for="c${i}">${esc(n)}${s?' · '+s:''}</label><b>${d}</b></li>`).join('');
+document.getElementById('chk').addEventListener('change',e=>{saved[e.target.id.slice(1)]=e.target.checked;try{localStorage.setItem('nyc-chk',JSON.stringify(saved))}catch(err){}});
+const navA=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){navA.forEach(a=>{const on=a.getAttribute('href')==='#'+en.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})})}})},{rootMargin:'-80px 0px -70% 0px'});
+document.querySelectorAll('.day,section.box').forEach(s=>io.observe(s));
+if(td>=19&&td<=26)setTimeout(()=>document.getElementById('d'+td).scrollIntoView(),50);
+let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+const far=[],near=[],win=[];let x=0;
+while(x<400){const w=14+r()*22,h=50+r()*80;far.push(`<rect x="${x}" y="${186-h}" width="${w}" height="${h}"/>`);x+=w+2}
+x=-4;while(x<300){const w=18+r()*26,h=30+r()*70;near.push(`<rect x="${x}" y="${186-h}" width="${w}" height="${h}"/>`);for(let wy=186-h+8;wy<180;wy+=9)for(let wx=x+4;wx<x+w-4;wx+=7)if(r()<.35)win.push(`<rect x="${wx.toFixed(1)}" y="${wy}" width="3" height="4"/>`);x+=w+3}
+near.push('<rect x="150" y="40" width="22" height="146"/><rect x="155" y="22" width="12" height="20"/><rect x="159.5" y="4" width="3" height="20"/>');
+document.getElementById('far').innerHTML=far.join('');document.getElementById('near').innerHTML=near.join('');document.getElementById('win').innerHTML=win.join('');
+const lc=['#ff5a5a','#ffd54d','#7fd3ff','#ffffff'];let lh='';for(let i=0;i<22;i++){const t=r(),y=-78+t*76,hw=(y<-34?(y+82)/48*18:(y+58)/58*26)*0.85;lh+=`<circle cx="${((r()*2-1)*hw).toFixed(1)}" cy="${y.toFixed(1)}" r="1.8" fill="${lc[i%4]}"/>`}
+document.getElementById('lights').innerHTML=lh;
+let sn='';for(let i=0;i<60;i++)sn+=`<circle cx="${(r()*400).toFixed(1)}" cy="${(r()*180-60).toFixed(1)}" r="${(0.6+r()*1.4).toFixed(1)}" opacity="${(0.5+r()*0.5).toFixed(2)}" style="animation-duration:${(8+r()*10).toFixed(1)}s;animation-delay:-${(r()*18).toFixed(1)}s"/>`;
+document.getElementById('snow').innerHTML=sn;
+}
+</script>
+</body>
+</html>
