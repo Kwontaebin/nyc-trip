@@ -47,12 +47,13 @@ ol.stops{list-style:none;margin:0;padding:0;position:relative}
 ol.stops::before{content:"";position:absolute;left:25px;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--c)}
 .stop{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:10px 0}
 .dot{justify-self:center;margin-top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--c);z-index:1}
-.stop.food .dot,.stop.lp .dot,.stop.shop .dot{background:var(--c)}
+.stop.food .dot,.stop.lp .dot,.stop.shop .dot,.stop.bar .dot{background:var(--c)}
 .tm{font-size:13px;color:var(--mute);white-space:nowrap}
 .nm{font-weight:700;font-size:17px;line-height:1.35}
 .tag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:6px;font-size:13px;font-weight:500;vertical-align:1px;white-space:nowrap}
 .tag.food{background:color-mix(in srgb,var(--red) 14%,transparent);color:light-dark(#a00d25,#ff8a9b)}
 .tag.shop{background:color-mix(in srgb,#0039A6 14%,transparent);color:light-dark(#0039A6,#9db8ff)}
+.tag.bar{background:color-mix(in srgb,#B933AD 16%,transparent);color:light-dark(#8a1f82,#e7a6e0)}
 .tag.lp{background:var(--ink);color:var(--bg)}
 .nt{font-size:15px;color:var(--mute);margin-top:2px}
 .map{display:flex;align-items:flex-start;gap:6px;margin-top:6px;padding:9px 12px;border-radius:10px;background:var(--card);text-decoration:none;font-size:14px;line-height:1.4;min-height:44px;overflow-wrap:anywhere}
@@ -129,7 +130,8 @@ const days=[
 ['16:00','탑 오브 더 락','일몰(16:30쯤) 전에 올라가 야경까지. 브라이언트 파크에서 걸어서 10분','Top of the Rock, 30 Rockefeller Plaza, New York, NY 10112'],
 ['17:30','Keens Steakhouse','1885년 문을 연 스테이크하우스. 예약 없이 바(Pub Room) 좌석으로, 붐비기 전에 도착. 머튼 찹이 대표 메뉴','72 W 36th St, New York, NY 10018','food'],
 ['밤','타임스퀘어','해 진 뒤 전광판이 가장 화려해요','Times Square, New York, NY 10036'],
-['간식','Los Tacos No.1 (타임스퀘어점)','첼시 마켓 본점과 같은 맛. 밤늦게까지 열어요','229 W 43rd St, New York, NY 10036','food']]},
+['간식','Los Tacos No.1 (타임스퀘어점)','첼시 마켓 본점과 같은 맛. 밤늦게까지 열어요','229 W 43rd St, New York, NY 10036','food'],
+['밤','The Rum House','재즈 피아노 바. 저녁마다 라이브, 대체로 입장료 없음','228 W 47th St, New York, NY 10036','bar']]},
 {d:20,w:'일',c:'#00933C',t:'첼시 · 허드슨야드',s:[
 ['오전','첼시 플리 마켓','주말에만 열려요. 오전에 물건이 가장 많아요','Chelsea Flea, 29 W 25th St, New York, NY 10010'],
 ['정오','베슬','입장 시간 예약제. 바로 옆 허드슨야드 몰도 구경','Vessel, 20 Hudson Yards, New York, NY 10001'],
@@ -139,7 +141,8 @@ const days=[
 ['해질녘','리틀 아일랜드','강 위의 공원. 4시 반쯤 노을이 예뻐요','Little Island, Pier 55, W 13th St, New York, NY 10014'],
 ['저녁','Corner Bistro','60년 넘은 버거 바. 비스트로 버거에 맥주 한 잔. 바 좌석이라 혼자 가기 편해요','331 W 4th St, New York, NY 10014','food'],
 ['디저트','Magnolia Bakery','바나나 푸딩으로 유명한 베이커리. Corner Bistro에서 걸어서 5분','401 Bleecker St, New York, NY 10014','food'],
-['밤','웨스트빌리지 → 워싱턴 스퀘어 파크','골목 산책 후 아치 아래 크리스마스 트리','Washington Square Park, New York, NY 10012']]},
+['밤','웨스트빌리지 → 워싱턴 스퀘어 파크','골목 산책 후 아치 아래 크리스마스 트리','Washington Square Park, New York, NY 10012'],
+['밤','Smalls Jazz Club','웨스트빌리지 지하 재즈 클럽. 입장료 30~40달러, 밤늦게까지 공연','183 W 10th St, New York, NY 10014','bar']]},
 {d:21,w:'월',c:'#FF6319',t:'브루클린 · 네츠 경기',s:[
 ['오전','브루클린 브리지 걷기','맨해튼 쪽에서 출발, 30~40분','Brooklyn Bridge Pedestrian Walkway, Centre St & Chambers St, New York, NY 10007'],
 ['오전','덤보','맨해튼 브리지가 건물 사이로 보이는 포토스팟','Washington St & Water St, Brooklyn, NY 11201'],
@@ -157,7 +160,8 @@ const days=[
 ['오후','록펠러 센터 트리 · 5번가 쇼윈도','Saks 백화점 외벽 라이트쇼는 해가 진 뒤','Rockefeller Center Christmas Tree, 45 Rockefeller Plaza, New York, NY 10111'],
 ['15:00','Rough Trade NYC','뉴욕에서 가장 크고 깔끔한 신보 LP 매장. 록펠러 센터 안','30 Rockefeller Plaza, New York, NY 10112','lp'],
 ['저녁','Joe Allen','브로드웨이 배우들 단골. 공연 전 식사','326 W 46th St, New York, NY 10036','food'],
-['19:00','뮤지컬 알라딘','메자닌 LL열 103번 · 예매 완료. 표는 TodayTix 앱 Tickets 탭. 30분 전 도착','New Amsterdam Theatre, 214 W 42nd St, New York, NY 10036']]},
+['19:00','뮤지컬 알라딘','메자닌 LL열 103번 · 예매 완료. 표는 TodayTix 앱 Tickets 탭. 30분 전 도착','New Amsterdam Theatre, 214 W 42nd St, New York, NY 10036'],
+['23:00','Birdland','알라딘 극장에서 걸어서 5분. 밤 11시 공연. 입장료+최소 주문 1인 60~80달러','315 W 44th St, New York, NY 10036','bar']]},
 {d:23,w:'수',c:'#FCCC0A',k:1,t:'센트럴 파크 · 소호 쇼핑',s:[
 ['오전','센트럴 파크 산책','59가 입구 → 더 몰 → 베데스다 분수 → 보우 브리지 → 벨베데레 성','Bethesda Fountain, Central Park, New York, NY 10024'],
 ['오전','스트로베리 필즈 · 다코타 빌딩','존 레논 추모 \'Imagine\' 모자이크와 그가 살던 건물','Strawberry Fields, Central Park West & W 72nd St, New York, NY 10023'],
@@ -185,7 +189,8 @@ const days=[
 ['오후','오큘러스','하얀 날개 모양의 기차역 건축물. 안에서 천장을 올려다보기','The Oculus, 185 Greenwich St, New York, NY 10007'],
 ['오후','사우스 스트리트 시포트','피어 17에서 브루클린 브리지 전망, 시포트 크리스마스 트리','Pier 17, 89 South St, New York, NY 10038'],
 ['해질녘','유니언 스퀘어 홀리데이 마켓','이브에는 일찍 닫을 수 있어요','Union Square Holiday Market, New York, NY 10003'],
-['저녁','북창동 순두부 (BCD Tofu House)','코리아타운. 예약 없이 가도 되고 늦게까지 열어요','5 W 32nd St, New York, NY 10001','food']]},
+['저녁','북창동 순두부 (BCD Tofu House)','코리아타운. 예약 없이 가도 되고 늦게까지 열어요','5 W 32nd St, New York, NY 10001','food'],
+['밤','The Ginger Man','코리아타운에서 걸어서 5분, 생맥주가 많은 펍. 이브 영업시간 확인','11 E 36th St, New York, NY 10016','bar']]},
 {d:25,w:'금',c:'#6CBE45',t:'크리스마스 당일',s:[
 ['오전','세인트 패트릭 대성당','크리스마스 아침 미사 분위기. 미사 중엔 조용히','St. Patrick\'s Cathedral, 5th Ave & E 50th St, New York, NY 10022'],
 ['오전','5번가 쇼윈도 · 플라자 호텔','Saks → Bergdorf Goodman → 플라자 호텔 앞','The Plaza Hotel, 768 5th Ave, New York, NY 10019'],
@@ -193,7 +198,8 @@ const days=[
 ['오후','브라이언트 파크 윈터 빌리지','당일엔 단축 운영','Bryant Park Winter Village, New York, NY 10018'],
 ['오후','메이시스 쇼윈도','가게는 닫아도 쇼윈도는 볼 수 있어요','Macy\'s Herald Square, 151 W 34th St, New York, NY 10001'],
 ['저녁','Tavern on the Green','센트럴 파크 안, 크리스마스 장식 가득. 예약 필수','Tavern on the Green, Central Park West & W 67th St, New York, NY 10023','food'],
-['밤','라디오시티 크리스마스 스펙타큘러','당일 공연 확인. 끝나고 록펠러 트리 밤 풍경','Radio City Music Hall, 1260 6th Ave, New York, NY 10020']]},
+['밤','라디오시티 크리스마스 스펙타큘러','당일 공연 확인. 끝나고 록펠러 트리 밤 풍경','Radio City Music Hall, 1260 6th Ave, New York, NY 10020'],
+['밤',"McSorley's Old Ale House",'1854년에 문을 연 가장 오래된 아이리시 펍. 크리스마스 영업 확인','15 E 7th St, New York, NY 10003','bar']]},
 {d:26,w:'토',c:'#808183',t:'출발',s:[
 ['오전','체크아웃','짐은 호텔에 맡겨 두기'],
 ['오전','첼시 플리 마켓 (선택)','비행기 시간이 여유 있으면 마지막으로','Chelsea Flea, 29 W 25th St, New York, NY 10010'],
@@ -213,7 +219,7 @@ const lp=[['레코드 샵',[
 const chk=[['네츠 경기','12/21','보유'],['베슬 입장','12/20'],['뮤지컬 알라딘 19:00','12/22','예매 완료'],['탑 오브 더 락 16:00','12/19'],['모마 미술관','12/22'],['Tavern on the Green 저녁','12/25'],['라디오시티 공연','12/25']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mapA=(name,addr,kind)=>addr?`<a class="map" href="${g(kind?name+', '+addr:addr)}" target="_blank" rel="noopener">${P}<span>${esc(addr)}</span></a>`:'';
-const tagH=k=>k==='food'?'<span class="tag food">식당</span>':k==='lp'?'<span class="tag lp">LP</span>':k==='shop'?'<span class="tag shop">쇼핑</span>':'';
+const tagH=k=>k==='food'?'<span class="tag food">식당</span>':k==='lp'?'<span class="tag lp">LP</span>':k==='shop'?'<span class="tag shop">쇼핑</span>':k==='bar'?'<span class="tag bar">바</span>':'';
 const now=new Date();const td=now.getFullYear()===2026&&now.getMonth()===11?now.getDate():0;
 document.getElementById('nav').innerHTML=days.map(x=>`<a href="#d${x.d}" data-d="${x.d}"><span class="bul${x.k?' dk':''}" style="background:${x.c}">${x.d}</span>${x.w}</a>`).join('')+`<a href="#lp"><span class="bul" style="background:var(--ink);color:var(--bg)">LP</span>추천</a><a href="#book"><span class="bul" style="background:var(--red)">✓</span>예매</a>`;
 document.getElementById('days').innerHTML=days.map(x=>`<section class="day" id="d${x.d}" style="--c:${x.c}">
