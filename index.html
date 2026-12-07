@@ -125,6 +125,7 @@ const days=[
 ['오후','그랜드 센트럴 터미널','메인 홀 천장 별자리, 실내 홀리데이 마켓','Grand Central Terminal, 89 E 42nd St, New York, NY 10017'],
 ['오후','뉴욕 공립도서관','3층 로즈 열람실','New York Public Library, 476 5th Ave, New York, NY 10018'],
 ['오후','브라이언트 파크 윈터 빌리지','크리스마스 마켓 상점과 링크 구경','Bryant Park Winter Village, New York, NY 10018'],
+['16:00','탑 오브 더 락','일몰(16:30쯤) 전에 올라가 야경까지. 브라이언트 파크에서 걸어서 10분','Top of the Rock, 30 Rockefeller Plaza, New York, NY 10112'],
 ['저녁',"Ellen's Stardust Diner",'직원들이 노래하는 다이너. 줄이 길면 스킵','1650 Broadway, New York, NY 10019','food'],
 ['밤','타임스퀘어','해 진 뒤 전광판이 가장 화려해요','Times Square, New York, NY 10036']]},
 {d:20,w:'일',c:'#00933C',t:'첼시 · 허드슨야드',s:[
@@ -148,8 +149,7 @@ const days=[
 ['오전','모마 미술관','10:30 개장. 5층에 고흐 「별이 빛나는 밤」','MoMA, 11 W 53rd St, New York, NY 10019'],
 ['점심','The Halal Guys','53가 원조 푸드카트. 치킨 & 라이스','W 53rd St & 6th Ave, New York, NY 10019','food'],
 ['오후','록펠러 센터 트리 · 5번가 쇼윈도','Saks 백화점 외벽 라이트쇼는 해가 진 뒤','Rockefeller Center Christmas Tree, 45 Rockefeller Plaza, New York, NY 10111'],
-['15:00','Rough Trade NYC','뉴욕에서 가장 크고 깔끔한 신보 LP 매장. 탑 오브 더 락과 같은 건물','30 Rockefeller Plaza, New York, NY 10112','lp'],
-['16:00','탑 오브 더 락','일몰(16:30쯤) 전에 올라가 야경까지','Top of the Rock, 30 Rockefeller Plaza, New York, NY 10112'],
+['15:00','Rough Trade NYC','뉴욕에서 가장 크고 깔끔한 신보 LP 매장. 록펠러 센터 안','30 Rockefeller Plaza, New York, NY 10112','lp'],
 ['저녁','Joe Allen','브로드웨이 배우들 단골. 공연 전 식사','326 W 46th St, New York, NY 10036','food'],
 ['19:00','뮤지컬 알라딘','메자닌 LL열 103번 · 예매 완료. 표는 TodayTix 앱 Tickets 탭. 30분 전 도착','New Amsterdam Theatre, 214 W 42nd St, New York, NY 10036']]},
 {d:23,w:'수',c:'#FCCC0A',k:1,t:'센트럴 파크 · 소호',s:[
@@ -194,7 +194,7 @@ const lp=[['레코드 샵',[
 ['Hi-Note','수요일 밤 일정에 포함','Hi-Note, Avenue A, East Village, New York'],
 ['Public Records','월요일 경기 후 선택. 이른 시간은 조용해요','233 Butler St, Brooklyn, NY 11217'],
 ['Tokyo Record Bar','일본식 LP바, 코스 · 예약제','127 MacDougal St, New York, NY 10012']]]];
-const chk=[['네츠 경기','12/21','보유'],['베슬 입장','12/20'],['뮤지컬 알라딘 19:00','12/22','예매 완료'],['탑 오브 더 락 16:00','12/22'],['모마 미술관','12/22'],['메트로폴리탄 미술관','12/23'],["Carmine's 저녁",'12/24'],['Tavern on the Green 저녁','12/25'],['라디오시티 공연','12/25']];
+const chk=[['네츠 경기','12/21','보유'],['베슬 입장','12/20'],['뮤지컬 알라딘 19:00','12/22','예매 완료'],['탑 오브 더 락 16:00','12/19'],['모마 미술관','12/22'],['메트로폴리탄 미술관','12/23'],["Carmine's 저녁",'12/24'],['Tavern on the Green 저녁','12/25'],['라디오시티 공연','12/25']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mapA=(name,addr,kind)=>addr?`<a class="map" href="${g(kind?name+', '+addr:addr)}" target="_blank" rel="noopener">${P}<span>${esc(addr)}</span></a>`:'';
 const tagH=k=>k==='food'?'<span class="tag food">식당</span>':k==='lp'?'<span class="tag lp">LP</span>':'';
