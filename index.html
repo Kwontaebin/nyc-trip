@@ -47,11 +47,12 @@ ol.stops{list-style:none;margin:0;padding:0;position:relative}
 ol.stops::before{content:"";position:absolute;left:25px;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--c)}
 .stop{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:10px 0}
 .dot{justify-self:center;margin-top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--c);z-index:1}
-.stop.food .dot,.stop.lp .dot{background:var(--c)}
+.stop.food .dot,.stop.lp .dot,.stop.shop .dot{background:var(--c)}
 .tm{font-size:13px;color:var(--mute);white-space:nowrap}
 .nm{font-weight:700;font-size:17px;line-height:1.35}
 .tag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:6px;font-size:13px;font-weight:500;vertical-align:1px;white-space:nowrap}
 .tag.food{background:color-mix(in srgb,var(--red) 14%,transparent);color:light-dark(#a00d25,#ff8a9b)}
+.tag.shop{background:color-mix(in srgb,#0039A6 14%,transparent);color:light-dark(#0039A6,#9db8ff)}
 .tag.lp{background:var(--ink);color:var(--bg)}
 .nt{font-size:15px;color:var(--mute);margin-top:2px}
 .map{display:flex;align-items:flex-start;gap:6px;margin-top:6px;padding:9px 12px;border-radius:10px;background:var(--card);text-decoration:none;font-size:14px;line-height:1.4;min-height:44px;overflow-wrap:anywhere}
@@ -157,17 +158,22 @@ const days=[
 ['15:00','Rough Trade NYC','뉴욕에서 가장 크고 깔끔한 신보 LP 매장. 록펠러 센터 안','30 Rockefeller Plaza, New York, NY 10112','lp'],
 ['저녁','Joe Allen','브로드웨이 배우들 단골. 공연 전 식사','326 W 46th St, New York, NY 10036','food'],
 ['19:00','뮤지컬 알라딘','메자닌 LL열 103번 · 예매 완료. 표는 TodayTix 앱 Tickets 탭. 30분 전 도착','New Amsterdam Theatre, 214 W 42nd St, New York, NY 10036']]},
-{d:23,w:'수',c:'#FCCC0A',k:1,t:'센트럴 파크 · 소호',s:[
+{d:23,w:'수',c:'#FCCC0A',k:1,t:'센트럴 파크 · 소호 쇼핑',s:[
 ['오전','센트럴 파크 산책','59가 입구 → 더 몰 → 베데스다 분수 → 보우 브리지 → 벨베데레 성','Bethesda Fountain, Central Park, New York, NY 10024'],
 ['오전','스트로베리 필즈 · 다코타 빌딩','존 레논 추모 \'Imagine\' 모자이크와 그가 살던 건물','Strawberry Fields, Central Park West & W 72nd St, New York, NY 10023'],
 ['간식','Levain Bakery','두툼한 초코칩 쿠키. 스트로베리 필즈에서 두 블록','167 W 74th St, New York, NY 10023','food'],
 ['점심',"Jacob's Pickles",'공원 서쪽. 프라이드 치킨 비스킷','509 Amsterdam Ave, New York, NY 10024','food'],
+['오후',"Beacon's Closet",'뉴욕에서 가장 유명한 중고 옷 가게. 저렴하고 물건이 많아 뒤지는 재미가 있어요. 지하철 14 St역 근처','W 13th St, Manhattan, New York','shop'],
 ['오후','소호 캐스트아이언 거리','철제 외벽 건물이 늘어선 그린 스트리트를 따라 산책','Greene St & Prince St, New York, NY 10012'],
+['오후','BAPE Store','그린 스트리트 산책길 중간','91 Greene St, New York, NY 10012','shop'],
+['오후','Stüssy','그린 스트리트 옆 우스터 스트리트','Wooster St, SoHo, New York','shop'],
 ['간식','Dominique Ansel Bakery','크로넛(크루아상+도넛)을 처음 만든 곳','189 Spring St, New York, NY 10012','food'],
-['간식','Prince Street Pizza','페퍼로니 스퀘어 피자. 줄이 금방 빠져요','27 Prince St, New York, NY 10012','food'],
-['오후','What Goes Around Comes Around','넓고 깔끔한 고급 빈티지 매장','351 W Broadway, New York, NY 10013'],
+['오후','Supreme','뉴욕 본점. 줄이 있을 수 있어요','190 Bowery, New York, NY 10012','shop'],
 ['해질녘','리틀 이탈리아 · 놀리타','멀베리 스트리트 위 크리스마스 조명, 골목 카페 구경','Mulberry St & Grand St, New York, NY 10013'],
 ['간식','Tacombi','놀리타의 멕시칸 타코집. 옛 차고를 개조한 공간','267 Elizabeth St, New York, NY 10012','food'],
+['저녁 전','No Relation Vintage','저렴한 빈티지. 데님 · 밀리터리 · 운동복, 할인 바구니','204 1st Ave, New York, NY 10009','shop'],
+['저녁 전','Buffalo Exchange','가격 착한 중고 의류 체인','East Village, New York','shop'],
+['저녁 전','A1 Record Shop','작은 중고 LP 가게. 소울 · 펑크 · 재즈','439 E 6th St, New York, NY 10009','lp'],
 ['저녁','Veselka','70년 된 우크라이나 다이너. 피에로기','144 2nd Ave, New York, NY 10003','food'],
 ['밤','Hi-Note','작은 오디오 바. 바 좌석에 혼자 앉기 편해요','Hi-Note, Avenue A, East Village, New York','lp']]},
 {d:24,w:'목',c:'#B933AD',t:'로어 맨해튼 · 크리스마스이브',s:[
@@ -196,7 +202,7 @@ const lp=[['레코드 샵',[
 ['Rough Trade NYC','가장 크고 최신식인 신보 매장. 화요일 일정에 포함','30 Rockefeller Plaza, New York, NY 10112'],
 ['Academy Records','재즈 · 클래식 중고가 강해요','12 W 18th St, New York, NY 10011'],
 ['Westsider Records','작고 오래된 중고 가게','233 W 72nd St, New York, NY 10023'],
-['A1 Record Shop','소울 · 펑크 · 재즈 원판 위주의 작은 가게','439 E 6th St, New York, NY 10009'],
+['A1 Record Shop','작은 중고 가게. 수요일 일정에 포함','439 E 6th St, New York, NY 10009'],
 ['Generation Records','록 · 펑크 위주. 일요일 웨스트빌리지 근처','210 Thompson St, New York, NY 10012'],
 ['Black Gold Records','커피와 레코드. 월요일 브루클린에서 여유 있으면','461 Court St, Brooklyn, NY 11231']]],
 ['LP바 (혼자 가기 좋은 곳)',[
@@ -207,7 +213,7 @@ const lp=[['레코드 샵',[
 const chk=[['네츠 경기','12/21','보유'],['베슬 입장','12/20'],['뮤지컬 알라딘 19:00','12/22','예매 완료'],['탑 오브 더 락 16:00','12/19'],['모마 미술관','12/22'],['Tavern on the Green 저녁','12/25'],['라디오시티 공연','12/25']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mapA=(name,addr,kind)=>addr?`<a class="map" href="${g(kind?name+', '+addr:addr)}" target="_blank" rel="noopener">${P}<span>${esc(addr)}</span></a>`:'';
-const tagH=k=>k==='food'?'<span class="tag food">식당</span>':k==='lp'?'<span class="tag lp">LP</span>':'';
+const tagH=k=>k==='food'?'<span class="tag food">식당</span>':k==='lp'?'<span class="tag lp">LP</span>':k==='shop'?'<span class="tag shop">쇼핑</span>':'';
 const now=new Date();const td=now.getFullYear()===2026&&now.getMonth()===11?now.getDate():0;
 document.getElementById('nav').innerHTML=days.map(x=>`<a href="#d${x.d}" data-d="${x.d}"><span class="bul${x.k?' dk':''}" style="background:${x.c}">${x.d}</span>${x.w}</a>`).join('')+`<a href="#lp"><span class="bul" style="background:var(--ink);color:var(--bg)">LP</span>추천</a><a href="#book"><span class="bul" style="background:var(--red)">✓</span>예매</a>`;
 document.getElementById('days').innerHTML=days.map(x=>`<section class="day" id="d${x.d}" style="--c:${x.c}">
