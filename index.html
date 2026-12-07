@@ -123,7 +123,7 @@ const days=[
 ['오전','숙소에 짐 맡기기','체크인 전이면 짐만 맡기고 바로 나가요'],
 ['점심',"Joe's Pizza",'뉴욕식 얇은 조각 피자. 치즈 한 조각이면 충분해요','1435 Broadway, New York, NY 10018','food'],
 ['오후','그랜드 센트럴 터미널','메인 홀 천장 별자리, 실내 홀리데이 마켓','Grand Central Terminal, 89 E 42nd St, New York, NY 10017'],
-['오후','뉴욕 공립도서관','3층 로즈 열람실','New York Public Library, 476 5th Ave, New York, NY 10018'],
+['오후','크라이슬러 빌딩','뉴욕에서 가장 아름다운 아르데코 첨탑. 렉싱턴 애비뉴 쪽에서 올려다보기','Chrysler Building, 405 Lexington Ave, New York, NY 10174'],
 ['오후','브라이언트 파크 윈터 빌리지','크리스마스 마켓 상점과 링크 구경','Bryant Park Winter Village, New York, NY 10018'],
 ['16:00','탑 오브 더 락','일몰(16:30쯤) 전에 올라가 야경까지. 브라이언트 파크에서 걸어서 10분','Top of the Rock, 30 Rockefeller Plaza, New York, NY 10112'],
 ['저녁',"Ellen's Stardust Diner",'직원들이 노래하는 다이너. 줄이 길면 스킵','1650 Broadway, New York, NY 10019','food'],
@@ -153,8 +153,8 @@ const days=[
 ['저녁','Joe Allen','브로드웨이 배우들 단골. 공연 전 식사','326 W 46th St, New York, NY 10036','food'],
 ['19:00','뮤지컬 알라딘','메자닌 LL열 103번 · 예매 완료. 표는 TodayTix 앱 Tickets 탭. 30분 전 도착','New Amsterdam Theatre, 214 W 42nd St, New York, NY 10036']]},
 {d:23,w:'수',c:'#FCCC0A',k:1,t:'센트럴 파크 · 소호',s:[
-['오전','센트럴 파크 산책','59가 입구 → 더 몰 → 베데스다 분수 → 보우 브리지','Bethesda Fountain, Central Park, New York, NY 10024'],
-['오전','메트로폴리탄 미술관','10시 개장. 중세관의 나폴리 장식 크리스마스 트리','The Met, 1000 5th Ave, New York, NY 10028'],
+['오전','센트럴 파크 산책','59가 입구 → 더 몰 → 베데스다 분수 → 보우 브리지 → 벨베데레 성','Bethesda Fountain, Central Park, New York, NY 10024'],
+['오전','스트로베리 필즈 · 다코타 빌딩','존 레논 추모 \'Imagine\' 모자이크와 그가 살던 건물','Strawberry Fields, Central Park West & W 72nd St, New York, NY 10023'],
 ['점심',"Jacob's Pickles",'공원 서쪽. 프라이드 치킨 비스킷','509 Amsterdam Ave, New York, NY 10024','food'],
 ['오후','소호 캐스트아이언 거리','철제 외벽 건물이 늘어선 그린 스트리트를 따라 산책','Greene St & Prince St, New York, NY 10012'],
 ['간식','Prince Street Pizza','페퍼로니 스퀘어 피자. 줄이 금방 빠져요','27 Prince St, New York, NY 10012','food'],
@@ -166,7 +166,7 @@ const days=[
 ['오전','스태튼 아일랜드 페리','무료. 갈 때 오른쪽에 자유의 여신상. 왕복 약 1시간','Whitehall Terminal, 4 South St, New York, NY 10004'],
 ['오전','월스트리트 · 황소상','증권거래소 앞 → 볼링 그린의 황소상','Charging Bull, Broadway & Morris St, New York, NY 10004'],
 ['점심','Hudson Eats','브룩필드 플레이스 푸드홀. 허드슨강 뷰','Brookfield Place, 230 Vesey St, New York, NY 10281','food'],
-['오후','9/11 메모리얼 · 오큘러스','추모 연못 → 하얀 날개 모양의 오큘러스 역사','9/11 Memorial, 180 Greenwich St, New York, NY 10007'],
+['오후','오큘러스','하얀 날개 모양의 기차역 건축물. 안에서 천장을 올려다보기','The Oculus, 185 Greenwich St, New York, NY 10007'],
 ['오후','사우스 스트리트 시포트','피어 17에서 브루클린 브리지 전망, 시포트 크리스마스 트리','Pier 17, 89 South St, New York, NY 10038'],
 ['해질녘','유니언 스퀘어 홀리데이 마켓','이브에는 일찍 닫을 수 있어요','Union Square Holiday Market, New York, NY 10003'],
 ['저녁',"Carmine's",'이탈리안 패밀리 스타일. 이브 저녁은 꼭 예약','200 W 44th St, New York, NY 10036','food']]},
@@ -194,7 +194,7 @@ const lp=[['레코드 샵',[
 ['Hi-Note','수요일 밤 일정에 포함','Hi-Note, Avenue A, East Village, New York'],
 ['Public Records','월요일 경기 후 선택. 이른 시간은 조용해요','233 Butler St, Brooklyn, NY 11217'],
 ['Tokyo Record Bar','일본식 LP바, 코스 · 예약제','127 MacDougal St, New York, NY 10012']]]];
-const chk=[['네츠 경기','12/21','보유'],['베슬 입장','12/20'],['뮤지컬 알라딘 19:00','12/22','예매 완료'],['탑 오브 더 락 16:00','12/19'],['모마 미술관','12/22'],['메트로폴리탄 미술관','12/23'],["Carmine's 저녁",'12/24'],['Tavern on the Green 저녁','12/25'],['라디오시티 공연','12/25']];
+const chk=[['네츠 경기','12/21','보유'],['베슬 입장','12/20'],['뮤지컬 알라딘 19:00','12/22','예매 완료'],['탑 오브 더 락 16:00','12/19'],['모마 미술관','12/22'],["Carmine's 저녁",'12/24'],['Tavern on the Green 저녁','12/25'],['라디오시티 공연','12/25']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mapA=(name,addr,kind)=>addr?`<a class="map" href="${g(kind?name+', '+addr:addr)}" target="_blank" rel="noopener">${P}<span>${esc(addr)}</span></a>`:'';
 const tagH=k=>k==='food'?'<span class="tag food">식당</span>':k==='lp'?'<span class="tag lp">LP</span>':'';
