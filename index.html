@@ -148,17 +148,18 @@ const days=[
 ['오전','모마 미술관','10:30 개장. 5층에 고흐 「별이 빛나는 밤」','MoMA, 11 W 53rd St, New York, NY 10019'],
 ['점심','The Halal Guys','53가 원조 푸드카트. 치킨 & 라이스','W 53rd St & 6th Ave, New York, NY 10019','food'],
 ['오후','록펠러 센터 트리 · 5번가 쇼윈도','Saks 백화점 외벽 라이트쇼는 해가 진 뒤','Rockefeller Center Christmas Tree, 45 Rockefeller Plaza, New York, NY 10111'],
+['15:00','Rough Trade NYC','뉴욕에서 가장 크고 깔끔한 신보 LP 매장. 탑 오브 더 락과 같은 건물','30 Rockefeller Plaza, New York, NY 10112','lp'],
 ['16:00','탑 오브 더 락','일몰(16:30쯤) 전에 올라가 야경까지','Top of the Rock, 30 Rockefeller Plaza, New York, NY 10112'],
 ['저녁','Joe Allen','브로드웨이 배우들 단골. 공연 전 식사','326 W 46th St, New York, NY 10036','food'],
 ['19:00','뮤지컬 알라딘','메자닌 LL열 103번 · 예매 완료. 표는 TodayTix 앱 Tickets 탭. 30분 전 도착','New Amsterdam Theatre, 214 W 42nd St, New York, NY 10036']]},
-{d:23,w:'수',c:'#FCCC0A',k:1,t:'센트럴 파크 · LP 쇼핑',s:[
+{d:23,w:'수',c:'#FCCC0A',k:1,t:'센트럴 파크 · 소호',s:[
 ['오전','센트럴 파크 산책','59가 입구 → 더 몰 → 베데스다 분수 → 보우 브리지','Bethesda Fountain, Central Park, New York, NY 10024'],
 ['오전','메트로폴리탄 미술관','10시 개장. 중세관의 나폴리 장식 크리스마스 트리','The Met, 1000 5th Ave, New York, NY 10028'],
 ['점심',"Jacob's Pickles",'공원 서쪽. 프라이드 치킨 비스킷','509 Amsterdam Ave, New York, NY 10024','food'],
-['오후','Westsider Records','작고 오래된 중고 LP 가게','233 W 72nd St, New York, NY 10023','lp'],
-['간식','Levain Bakery','두툼한 쿠키. Westsider에서 두 블록','167 W 74th St, New York, NY 10023','food'],
-['오후','A1 Record Shop','소울 · 펑크 · 재즈 원판','439 E 6th St, New York, NY 10009','lp'],
-['오후','이스트빌리지 빈티지','Tokio 7(위탁 디자이너 중고)부터 둘러보기','Tokio 7, 83 E 7th St, New York, NY 10003'],
+['오후','소호 캐스트아이언 거리','철제 외벽 건물이 늘어선 그린 스트리트를 따라 산책','Greene St & Prince St, New York, NY 10012'],
+['간식','Prince Street Pizza','페퍼로니 스퀘어 피자. 줄이 금방 빠져요','27 Prince St, New York, NY 10012','food'],
+['오후','What Goes Around Comes Around','넓고 깔끔한 고급 빈티지 매장','351 W Broadway, New York, NY 10013'],
+['해질녘','리틀 이탈리아 · 놀리타','멀베리 스트리트 위 크리스마스 조명, 골목 카페 구경','Mulberry St & Grand St, New York, NY 10013'],
 ['저녁','Veselka','70년 된 우크라이나 다이너. 피에로기','144 2nd Ave, New York, NY 10003','food'],
 ['밤','Hi-Note','작은 오디오 바. 바 좌석에 혼자 앉기 편해요','Hi-Note, Avenue A, East Village, New York','lp']]},
 {d:24,w:'목',c:'#B933AD',t:'로어 맨해튼 · 크리스마스이브',s:[
@@ -166,8 +167,7 @@ const days=[
 ['오전','월스트리트 · 황소상','증권거래소 앞 → 볼링 그린의 황소상','Charging Bull, Broadway & Morris St, New York, NY 10004'],
 ['점심','Hudson Eats','브룩필드 플레이스 푸드홀. 허드슨강 뷰','Brookfield Place, 230 Vesey St, New York, NY 10281','food'],
 ['오후','9/11 메모리얼 · 오큘러스','추모 연못 → 하얀 날개 모양의 오큘러스 역사','9/11 Memorial, 180 Greenwich St, New York, NY 10007'],
-['오후','소호 산책','캐스트아이언 건물 거리','Prince St & Broadway, New York, NY 10012'],
-['간식','Prince Street Pizza','페퍼로니 스퀘어 피자','27 Prince St, New York, NY 10012','food'],
+['오후','사우스 스트리트 시포트','피어 17에서 브루클린 브리지 전망, 시포트 크리스마스 트리','Pier 17, 89 South St, New York, NY 10038'],
 ['해질녘','유니언 스퀘어 홀리데이 마켓','이브에는 일찍 닫을 수 있어요','Union Square Holiday Market, New York, NY 10003'],
 ['저녁',"Carmine's",'이탈리안 패밀리 스타일. 이브 저녁은 꼭 예약','200 W 44th St, New York, NY 10036','food']]},
 {d:25,w:'금',c:'#6CBE45',t:'크리스마스 당일',s:[
@@ -183,10 +183,10 @@ const days=[
 ['오전','첼시 플리 마켓 (선택)','비행기 시간이 여유 있으면 마지막으로','Chelsea Flea, 29 W 25th St, New York, NY 10010'],
 ['오후','공항으로','연말이라 공항 이동에 여유를 두세요']]}];
 const lp=[['레코드 샵',[
-['Rough Trade NYC','가장 큰 신보 매장. 화요일 록펠러 일정 중 들르기 좋아요','30 Rockefeller Plaza, New York, NY 10112'],
+['Rough Trade NYC','가장 크고 최신식인 신보 매장. 화요일 일정에 포함','30 Rockefeller Plaza, New York, NY 10112'],
 ['Academy Records','재즈 · 클래식 중고가 강해요','12 W 18th St, New York, NY 10011'],
-['Westsider Records','수요일 일정에 포함','233 W 72nd St, New York, NY 10023'],
-['A1 Record Shop','수요일 일정에 포함','439 E 6th St, New York, NY 10009'],
+['Westsider Records','작고 오래된 중고 가게','233 W 72nd St, New York, NY 10023'],
+['A1 Record Shop','소울 · 펑크 · 재즈 원판 위주의 작은 가게','439 E 6th St, New York, NY 10009'],
 ['Generation Records','록 · 펑크 위주. 일요일 웨스트빌리지 근처','210 Thompson St, New York, NY 10012'],
 ['Black Gold Records','커피와 레코드. 월요일 브루클린에서 여유 있으면','461 Court St, Brooklyn, NY 11231']]],
 ['LP바 (혼자 가기 좋은 곳)',[
