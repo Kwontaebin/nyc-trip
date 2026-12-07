@@ -126,7 +126,7 @@ const days=[
 ['오후','크라이슬러 빌딩','뉴욕에서 가장 아름다운 아르데코 첨탑. 렉싱턴 애비뉴 쪽에서 올려다보기','Chrysler Building, 405 Lexington Ave, New York, NY 10174'],
 ['오후','브라이언트 파크 윈터 빌리지','크리스마스 마켓 상점과 링크 구경','Bryant Park Winter Village, New York, NY 10018'],
 ['16:00','탑 오브 더 락','일몰(16:30쯤) 전에 올라가 야경까지. 브라이언트 파크에서 걸어서 10분','Top of the Rock, 30 Rockefeller Plaza, New York, NY 10112'],
-['저녁',"Ellen's Stardust Diner",'직원들이 노래하는 다이너. 줄이 길면 스킵','1650 Broadway, New York, NY 10019','food'],
+['17:30','Keens Steakhouse','1885년 문을 연 스테이크하우스. 예약 없이 바(Pub Room) 좌석으로, 붐비기 전에 도착. 머튼 찹이 대표 메뉴','72 W 36th St, New York, NY 10018','food'],
 ['밤','타임스퀘어','해 진 뒤 전광판이 가장 화려해요','Times Square, New York, NY 10036']]},
 {d:20,w:'일',c:'#00933C',t:'첼시 · 허드슨야드',s:[
 ['오전','첼시 플리 마켓','주말에만 열려요. 오전에 물건이 가장 많아요','Chelsea Flea, 29 W 25th St, New York, NY 10010'],
@@ -169,7 +169,7 @@ const days=[
 ['오후','오큘러스','하얀 날개 모양의 기차역 건축물. 안에서 천장을 올려다보기','The Oculus, 185 Greenwich St, New York, NY 10007'],
 ['오후','사우스 스트리트 시포트','피어 17에서 브루클린 브리지 전망, 시포트 크리스마스 트리','Pier 17, 89 South St, New York, NY 10038'],
 ['해질녘','유니언 스퀘어 홀리데이 마켓','이브에는 일찍 닫을 수 있어요','Union Square Holiday Market, New York, NY 10003'],
-['저녁',"Carmine's",'이탈리안 패밀리 스타일. 이브 저녁은 꼭 예약','200 W 44th St, New York, NY 10036','food']]},
+['저녁','북창동 순두부 (BCD Tofu House)','코리아타운. 예약 없이 가도 되고 늦게까지 열어요','5 W 32nd St, New York, NY 10001','food']]},
 {d:25,w:'금',c:'#6CBE45',t:'크리스마스 당일',s:[
 ['오전','세인트 패트릭 대성당','크리스마스 아침 미사 분위기. 미사 중엔 조용히','St. Patrick\'s Cathedral, 5th Ave & E 50th St, New York, NY 10022'],
 ['오전','5번가 쇼윈도 · 플라자 호텔','Saks → Bergdorf Goodman → 플라자 호텔 앞','The Plaza Hotel, 768 5th Ave, New York, NY 10019'],
@@ -194,7 +194,7 @@ const lp=[['레코드 샵',[
 ['Hi-Note','수요일 밤 일정에 포함','Hi-Note, Avenue A, East Village, New York'],
 ['Public Records','월요일 경기 후 선택. 이른 시간은 조용해요','233 Butler St, Brooklyn, NY 11217'],
 ['Tokyo Record Bar','일본식 LP바, 코스 · 예약제','127 MacDougal St, New York, NY 10012']]]];
-const chk=[['네츠 경기','12/21','보유'],['베슬 입장','12/20'],['뮤지컬 알라딘 19:00','12/22','예매 완료'],['탑 오브 더 락 16:00','12/19'],['모마 미술관','12/22'],["Carmine's 저녁",'12/24'],['Tavern on the Green 저녁','12/25'],['라디오시티 공연','12/25']];
+const chk=[['네츠 경기','12/21','보유'],['베슬 입장','12/20'],['뮤지컬 알라딘 19:00','12/22','예매 완료'],['탑 오브 더 락 16:00','12/19'],['모마 미술관','12/22'],['Tavern on the Green 저녁','12/25'],['라디오시티 공연','12/25']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mapA=(name,addr,kind)=>addr?`<a class="map" href="${g(kind?name+', '+addr:addr)}" target="_blank" rel="noopener">${P}<span>${esc(addr)}</span></a>`:'';
 const tagH=k=>k==='food'?'<span class="tag food">식당</span>':k==='lp'?'<span class="tag lp">LP</span>':'';
