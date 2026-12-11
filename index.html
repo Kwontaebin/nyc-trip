@@ -134,7 +134,7 @@ const days=[
 ['밤','The Rum House','재즈 피아노 바. 저녁마다 라이브, 대체로 입장료 없음','228 W 47th St, New York, NY 10036','bar']]},
 {d:20,w:'일',c:'#00933C',t:'첼시 · 허드슨야드',s:[
 ['오전','첼시 플리 마켓','주말에만 열려요. 오전에 물건이 가장 많아요','Chelsea Flea, 29 W 25th St, New York, NY 10010'],
-['정오','베슬','입장 시간 예약제. 바로 옆 허드슨야드 몰도 구경','Vessel, 20 Hudson Yards, New York, NY 10001'],
+['정오','베슬','입장하지 않고 밖에서 구경. 바로 옆 허드슨야드 몰도 구경','Vessel, 20 Hudson Yards, New York, NY 10001'],
 ['오후','하이라인','허드슨야드에서 남쪽으로 걸어 내려가요 (약 40분)','The High Line, W 30th St & 10th Ave, New York, NY 10001'],
 ['늦은 점심','Los Tacos No.1','첼시 마켓 안. 아도바다(양념 돼지) 타코 추천','75 9th Ave, New York, NY 10011','food'],
 ['늦은 점심','The Lobster Place','타코집과 같은 첼시 마켓 안 해산물 가게. 랍스터 롤이나 통 랍스터 찜','75 9th Ave, New York, NY 10011','food'],
@@ -216,7 +216,7 @@ const lp=[['레코드 샵',[
 ['Hi-Note','수요일 밤 일정에 포함','Hi-Note, Avenue A, East Village, New York'],
 ['Public Records','월요일 경기 후 선택. 이른 시간은 조용해요','233 Butler St, Brooklyn, NY 11217'],
 ['Tokyo Record Bar','일본식 LP바, 코스 · 예약제','127 MacDougal St, New York, NY 10012']]]];
-const chk=[['네츠 경기','12/21','보유'],['베슬 입장','12/20'],['뮤지컬 알라딘 19:00','12/22','예매 완료'],['탑 오브 더 락 17:30','12/19'],['모마 미술관','12/22'],['Tavern on the Green 저녁','12/25'],['라디오시티 공연','12/25']];
+const chk=[['네츠 경기','12/21','보유'],['뮤지컬 알라딘 19:00','12/22','예매 완료'],['탑 오브 더 락 17:30','12/19'],['모마 미술관','12/22'],['Tavern on the Green 저녁','12/25'],['라디오시티 공연','12/25']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mapA=(name,addr,kind)=>addr?`<a class="map" href="${g(kind?name+', '+addr:addr)}" target="_blank" rel="noopener">${P}<span>${esc(addr)}</span></a>`:'';
 const tagH=k=>k==='food'?'<span class="tag food">식당</span>':k==='lp'?'<span class="tag lp">LP</span>':k==='shop'?'<span class="tag shop">쇼핑</span>':k==='bar'?'<span class="tag bar">바</span>':'';
