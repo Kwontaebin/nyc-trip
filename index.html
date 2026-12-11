@@ -127,8 +127,8 @@ const days=[
 ['오후','그랜드 센트럴 터미널','메인 홀 천장 별자리, 실내 홀리데이 마켓','Grand Central Terminal, 89 E 42nd St, New York, NY 10017'],
 ['오후','크라이슬러 빌딩','뉴욕에서 가장 아름다운 아르데코 첨탑. 렉싱턴 애비뉴 쪽에서 올려다보기','Chrysler Building, 405 Lexington Ave, New York, NY 10174'],
 ['오후','브라이언트 파크 윈터 빌리지','크리스마스 마켓 상점과 링크 구경','Bryant Park Winter Village, New York, NY 10018'],
-['16:00','탑 오브 더 락','일몰(16:30쯤) 전에 올라가 야경까지. 브라이언트 파크에서 걸어서 10분','Top of the Rock, 30 Rockefeller Plaza, New York, NY 10112'],
-['17:30','Keens Steakhouse','1885년 문을 연 스테이크하우스. 예약 없이 바(Pub Room) 좌석으로, 붐비기 전에 도착. 머튼 찹이 대표 메뉴','72 W 36th St, New York, NY 10018','food'],
+['17:30','탑 오브 더 락','해가 진 뒤라 바로 야경. 브라이언트 파크에서 걸어서 10분','Top of the Rock, 30 Rockefeller Plaza, New York, NY 10112'],
+['19:00','Keens Steakhouse','1885년 문을 연 스테이크하우스. 예약 없이 바(Pub Room) 좌석으로. 토요일 저녁이라 대기가 있을 수 있어요. 머튼 찹이 대표 메뉴','72 W 36th St, New York, NY 10018','food'],
 ['밤','타임스퀘어','해 진 뒤 전광판이 가장 화려해요','Times Square, New York, NY 10036'],
 ['간식','Los Tacos No.1 (타임스퀘어점)','첼시 마켓 본점과 같은 맛. 밤늦게까지 열어요','229 W 43rd St, New York, NY 10036','food'],
 ['밤','The Rum House','재즈 피아노 바. 저녁마다 라이브, 대체로 입장료 없음','228 W 47th St, New York, NY 10036','bar']]},
@@ -216,7 +216,7 @@ const lp=[['레코드 샵',[
 ['Hi-Note','수요일 밤 일정에 포함','Hi-Note, Avenue A, East Village, New York'],
 ['Public Records','월요일 경기 후 선택. 이른 시간은 조용해요','233 Butler St, Brooklyn, NY 11217'],
 ['Tokyo Record Bar','일본식 LP바, 코스 · 예약제','127 MacDougal St, New York, NY 10012']]]];
-const chk=[['네츠 경기','12/21','보유'],['베슬 입장','12/20'],['뮤지컬 알라딘 19:00','12/22','예매 완료'],['탑 오브 더 락 16:00','12/19'],['모마 미술관','12/22'],['Tavern on the Green 저녁','12/25'],['라디오시티 공연','12/25']];
+const chk=[['네츠 경기','12/21','보유'],['베슬 입장','12/20'],['뮤지컬 알라딘 19:00','12/22','예매 완료'],['탑 오브 더 락 17:30','12/19'],['모마 미술관','12/22'],['Tavern on the Green 저녁','12/25'],['라디오시티 공연','12/25']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mapA=(name,addr,kind)=>addr?`<a class="map" href="${g(kind?name+', '+addr:addr)}" target="_blank" rel="noopener">${P}<span>${esc(addr)}</span></a>`:'';
 const tagH=k=>k==='food'?'<span class="tag food">식당</span>':k==='lp'?'<span class="tag lp">LP</span>':k==='shop'?'<span class="tag shop">쇼핑</span>':k==='bar'?'<span class="tag bar">바</span>':'';
