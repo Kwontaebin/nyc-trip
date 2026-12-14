@@ -210,7 +210,7 @@ const days=[
 ['16:15','56 레너드 (젠가 빌딩)','걸어서 15분. 블록을 엇갈려 쌓은 듯한 타워. 해 질 녘(16:30)','56 Leonard St, New York, NY 10013'],
 ['16:30','머드 클럽 자리','걸어서 3분. 바스키아·워홀이 드나들던 1980년대 클럽이 있던 건물 (지금은 영업 안 함, 외관만)','77 White St, New York, NY 10013'],
 ['저녁','웨스트빌리지','1호선 Franklin St → Christopher St (5분). 문 연 식당은 당일 구글맵으로'],
-['21:30','블루노트 · 크리스 보티 (선택)','22년째 이어지는 연말 공연. 티켓은 Ticketweb에서만. 끝나면 1호선 Christopher St → 103 St','Blue Note, 131 W 3rd St, New York, NY 10012','bar']]},
+['밤',"Arthur's Tavern",'1호선 Christopher St역에서 걸어서 2분. 크리스마스에도 공연해 온 작은 라이브 바 (예년 19시·22시). 입장료 없이 세트당 1인 $15 이상 주문, 현금 챙기기. 끝나면 1호선 Christopher St → 103 St','57 Grove St, New York, NY 10014','bar']]},
 {d:26,w:'토',c:'#808183',t:'출발',s:[
 ['오전','체크아웃','짐은 호텔에 맡겨 두기'],
 ['오전','첼시 플리 마켓 (선택)','비행기 시간이 여유 있으면 마지막으로','Chelsea Flea, 29 W 25th St, New York, NY 10010'],
@@ -227,7 +227,7 @@ const lp=[['레코드 샵',[
 ['Hi-Note','수요일 밤 일정에 포함','Hi-Note, Avenue A, East Village, New York'],
 ['Public Records','월요일 경기 후 선택. 이른 시간은 조용해요','233 Butler St, Brooklyn, NY 11217'],
 ['Tokyo Record Bar','일본식 LP바, 코스 · 예약제','127 MacDougal St, New York, NY 10012']]]];
-const chk=[['네츠 경기','12/21','보유'],['뮤지컬 알라딘 19:00','12/22','예매 완료'],['탑 오브 더 락 17:30','12/19'],['모마 미술관','12/22'],['블루노트 크리스 보티 21:30 (선택)','12/25']];
+const chk=[['네츠 경기','12/21','보유'],['뮤지컬 알라딘 19:00','12/22','예매 완료'],['탑 오브 더 락 17:30','12/19'],['모마 미술관','12/22']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mapA=(name,addr,kind)=>addr?`<a class="map" href="${g(kind?name+', '+addr:addr)}" target="_blank" rel="noopener">${P}<span>${esc(addr)}</span></a>`:'';
 const tagH=k=>k==='food'?'<span class="tag food">식당</span>':k==='lp'?'<span class="tag lp">LP</span>':k==='shop'?'<span class="tag shop">쇼핑</span>':k==='bar'?'<span class="tag bar">바</span>':'';
