@@ -107,6 +107,12 @@ footer{max-width:760px;margin:0 auto;padding:20px max(4vw,16px) 48px;color:var(-
 <div id="lplist"></div>
 </section>
 
+<section class="box" id="menu">
+<h2>식당별 추천 메뉴</h2>
+<p>요일별 점심 · 저녁 식당에서 무엇을 시키면 되는지 정리했어요.</p>
+<div id="menulist"></div>
+</section>
+
 <section class="box" id="book">
 <h2>미리 예매할 것</h2>
 <p>체크한 항목은 이 휴대폰에 저장돼요.</p>
@@ -139,10 +145,10 @@ const days=[
 ['늦은 점심','Los Tacos No.1','첼시 마켓 안. 아도바다(양념 돼지) 타코 추천','75 9th Ave, New York, NY 10011','food'],
 ['늦은 점심','The Lobster Place','타코집과 같은 첼시 마켓 안 해산물 가게. 랍스터 롤이나 통 랍스터 찜','75 9th Ave, New York, NY 10011','food'],
 ['해질녘','리틀 아일랜드','강 위의 공원. 4시 반쯤 노을이 예뻐요','Little Island, Pier 55, W 13th St, New York, NY 10014'],
-['저녁','Corner Bistro','60년 넘은 버거 바. 비스트로 버거에 맥주 한 잔. 바 좌석이라 혼자 가기 편해요','331 W 4th St, New York, NY 10014','food'],
-['디저트','Magnolia Bakery','바나나 푸딩으로 유명한 베이커리. Corner Bistro에서 걸어서 5분','401 Bleecker St, New York, NY 10014','food'],
+['저녁','Via Carota','웨스트빌리지 이탈리안. 미슐랭 가이드 · 북미 50대 레스토랑. 예약 없이 대기 명단이라 리틀 아일랜드에서 바로 가서 이름 올리기. 혼자면 "one person"','51 Grove St, New York, NY 10014','food'],
+['디저트','Magnolia Bakery','바나나 푸딩으로 유명한 베이커리. Via Carota에서 걸어서 7분','401 Bleecker St, New York, NY 10014','food'],
 ['간식','Empellón','웨스트빌리지 본점. 메뉴가 가장 다양한 모던 타코집','West Village, New York','food'],
-['밤','워싱턴 스퀘어 파크','아치 아래 크리스마스 트리. Corner Bistro에서 걸어서 10분','Washington Square Park, New York, NY 10012'],
+['밤','워싱턴 스퀘어 파크','아치 아래 크리스마스 트리. Via Carota에서 걸어서 10분','Washington Square Park, New York, NY 10012'],
 ['밤','Smalls Jazz Club','웨스트빌리지 지하 재즈 클럽. 입장료 30~40달러, 밤늦게까지 공연','183 W 10th St, New York, NY 10014','bar']]},
 {d:21,w:'월',c:'#FF6319',t:'브루클린 · 네츠 경기',s:[
 ['오전','브루클린 브리지 걷기','맨해튼 쪽에서 출발, 30~40분','Brooklyn Bridge Pedestrian Walkway, Centre St & Chambers St, New York, NY 10007'],
@@ -227,16 +233,38 @@ const lp=[['레코드 샵',[
 ['Hi-Note','수요일 밤 일정에 포함','Hi-Note, Avenue A, East Village, New York'],
 ['Public Records','월요일 경기 후 선택. 이른 시간은 조용해요','233 Butler St, Brooklyn, NY 11217'],
 ['Tokyo Record Bar','일본식 LP바, 코스 · 예약제','127 MacDougal St, New York, NY 10012']]]];
+const menu=[['12/19 토',[
+['Joe\'s Pizza','점심','치즈 또는 페퍼로니 슬라이스. 반으로 접어서 먹어요'],
+['Keens Steakhouse','저녁','머튼 찹 (두툼한 양고기 갈빗살 스테이크, 1885년부터 내온 대표 메뉴)']]],
+['12/20 일',[
+['Los Tacos No.1','늦은 점심','아도바다 타코 (양념 돼지고기 + 파인애플)'],
+['The Lobster Place','늦은 점심','랍스터 롤 또는 통 랍스터 찜'],
+['Via Carota','저녁','톤나렐리 카초 에 페페 (치즈 · 후추 파스타, 약 $27) + 인살라타 베르데 (초록 잎 샐러드, 약 $24). 둘 다 시키면 세금 · 팁 포함 약 $65~70']]],
+['12/21 월',[
+['Juliana\'s','점심','마르게리타 피자 (석탄 화덕)'],
+['Junior\'s','저녁','샌드위치나 식사 메뉴 + 디저트로 뉴욕 치즈케이크']]],
+['12/22 화',[
+['The Halal Guys','점심','치킨 & 라이스 (또는 치킨 · 양고기 콤보). 흰 소스는 듬뿍, 빨간 소스는 아주 매워요'],
+['Joe Allen','저녁','미트로프 + 매시드 포테이토, 또는 뉴욕 스트립 스테이크 (레드와인 소스)']]],
+['12/23 수',[
+['Jacob\'s Pickles','점심','프라이드 치킨 비스킷 + 피클 모둠'],
+['Veselka','저녁','피에로기 (감자 · 치즈 만두) + 보르시 (비트 수프)']]],
+['12/24 목',[
+['Hudson Eats','점심','여러 가게가 모인 푸드홀. 둘러보고 마음에 드는 곳에서'],
+['북창동 순두부','저녁','순두부찌개 + 갈비 세트']]],
+['12/25 금',[
+['Katz\'s Delicatessen','점심','파스트라미 샌드위치 하나면 충분해요. 피클은 무료']]]];
 const chk=[['네츠 경기','12/21','보유'],['뮤지컬 알라딘 19:00','12/22','예매 완료'],['탑 오브 더 락 17:30','12/19'],['모마 미술관','12/22']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mapA=(name,addr,kind)=>addr?`<a class="map" href="${g(kind?name+', '+addr:addr)}" target="_blank" rel="noopener">${P}<span>${esc(addr)}</span></a>`:'';
 const tagH=k=>k==='food'?'<span class="tag food">식당</span>':k==='lp'?'<span class="tag lp">LP</span>':k==='shop'?'<span class="tag shop">쇼핑</span>':k==='bar'?'<span class="tag bar">바</span>':'';
 const now=new Date();const td=now.getFullYear()===2026&&now.getMonth()===11?now.getDate():0;
-document.getElementById('nav').innerHTML=days.map(x=>`<a href="#d${x.d}" data-d="${x.d}"><span class="bul${x.k?' dk':''}" style="background:${x.c}">${x.d}</span>${x.w}</a>`).join('')+`<a href="#lp"><span class="bul" style="background:var(--ink);color:var(--bg)">LP</span>추천</a><a href="#book"><span class="bul" style="background:var(--red)">✓</span>예매</a>`;
+document.getElementById('nav').innerHTML=days.map(x=>`<a href="#d${x.d}" data-d="${x.d}"><span class="bul${x.k?' dk':''}" style="background:${x.c}">${x.d}</span>${x.w}</a>`).join('')+`<a href="#lp"><span class="bul" style="background:var(--ink);color:var(--bg)">LP</span>추천</a><a href="#menu"><span class="bul" style="background:#6CBE45">밥</span>메뉴</a><a href="#book"><span class="bul" style="background:var(--red)">✓</span>예매</a>`;
 document.getElementById('days').innerHTML=days.map(x=>`<section class="day" id="d${x.d}" style="--c:${x.c}">
 <div class="dh"><span class="bul${x.k?' dk':''}" style="background:${x.c}">${x.d}</span><h2>${esc(x.t)}${x.d===td?'<span class="today">오늘</span>':''}<small>12월 ${x.d}일 ${x.w}요일</small></h2></div>
 <ol class="stops">${x.s.map(([tm,nm,nt,ad,k])=>`<li class="stop ${k||''}"><span class="dot"></span><div class="tm">${esc(tm)}</div><div class="bd"><div class="nm">${esc(nm)}${tagH(k)}</div>${nt?`<div class="nt">${esc(nt)}</div>`:''}${mapA(nm,ad,k)}</div></li>`).join('')}</ol></section>`).join('');
 document.querySelectorAll('.stop').forEach(li=>{const tm=li.querySelector('.tm'),bd=li.querySelector('.bd');if(innerWidth<700){bd.prepend(tm)}});
+document.getElementById('menulist').innerHTML=menu.map(([h,l])=>`<div class="grp">${esc(h)}</div>`+l.map(([n,t,m])=>`<div class="rec"><div class="nm">${esc(n)} <small>${esc(t)}</small></div><div class="nt">${esc(m)}</div></div>`).join('')).join('');
 document.getElementById('lplist').innerHTML=lp.map(([h,l])=>`<div class="grp">${esc(h)}</div>`+l.map(([n,nt,a])=>`<div class="rec"><div class="nm">${esc(n)}</div><div class="nt">${esc(nt)}</div>${mapA(n,a,'lp')}</div>`).join('')).join('');
 let saved={};try{saved=JSON.parse(localStorage.getItem('nyc-chk')||'{}')}catch(e){}
 document.getElementById('chk').innerHTML=chk.map(([n,d,s],i)=>`<li><input type="checkbox" id="c${i}"${saved[i]||s?' checked':''}><label for="c${i}">${esc(n)}${s?' · '+s:''}</label><b>${d}</b></li>`).join('');
