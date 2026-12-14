@@ -56,6 +56,7 @@ ol.stops::before{content:"";position:absolute;left:25px;top:14px;bottom:14px;wid
 .tag.bar{background:color-mix(in srgb,#B933AD 16%,transparent);color:light-dark(#8a1f82,#e7a6e0)}
 .tag.lp{background:var(--ink);color:var(--bg)}
 .nt{font-size:15px;color:var(--mute);margin-top:2px}
+.mn{font-size:15px;margin-top:4px;font-weight:600}
 .map{display:flex;align-items:flex-start;gap:6px;margin-top:6px;padding:9px 12px;border-radius:10px;background:var(--card);text-decoration:none;font-size:14px;line-height:1.4;min-height:44px;overflow-wrap:anywhere}
 .map:active{transform:scale(.98)}
 .map svg{flex:none;width:16px;height:16px;margin-top:1px;fill:var(--red)}
@@ -105,12 +106,6 @@ footer{max-width:760px;margin:0 auto;padding:20px max(4vw,16px) 48px;color:var(-
 <h2>LP 샵 · LP바</h2>
 <p>일정에 넣은 곳 말고도 동선이 맞으면 들르기 좋은 곳들이에요.</p>
 <div id="lplist"></div>
-</section>
-
-<section class="box" id="menu">
-<h2>식당별 추천 메뉴</h2>
-<p>요일별 점심 · 저녁 식당에서 무엇을 시키면 되는지 정리했어요.</p>
-<div id="menulist"></div>
 </section>
 
 <section class="box" id="book">
@@ -233,38 +228,17 @@ const lp=[['레코드 샵',[
 ['Hi-Note','수요일 밤 일정에 포함','Hi-Note, Avenue A, East Village, New York'],
 ['Public Records','월요일 경기 후 선택. 이른 시간은 조용해요','233 Butler St, Brooklyn, NY 11217'],
 ['Tokyo Record Bar','일본식 LP바, 코스 · 예약제','127 MacDougal St, New York, NY 10012']]]];
-const menu=[['12/19 토',[
-['Joe\'s Pizza','점심','치즈 또는 페퍼로니 슬라이스. 반으로 접어서 먹어요'],
-['Keens Steakhouse','저녁','머튼 찹 (두툼한 양고기 갈빗살 스테이크, 1885년부터 내온 대표 메뉴)']]],
-['12/20 일',[
-['Los Tacos No.1','늦은 점심','아도바다 타코 (양념 돼지고기 + 파인애플)'],
-['The Lobster Place','늦은 점심','랍스터 롤 또는 통 랍스터 찜'],
-['Via Carota','저녁','톤나렐리 카초 에 페페 (치즈 · 후추 파스타, 약 $27) + 인살라타 베르데 (초록 잎 샐러드, 약 $24). 둘 다 시키면 세금 · 팁 포함 약 $65~70']]],
-['12/21 월',[
-['Juliana\'s','점심','마르게리타 피자 (석탄 화덕)'],
-['Junior\'s','저녁','샌드위치나 식사 메뉴 + 디저트로 뉴욕 치즈케이크']]],
-['12/22 화',[
-['The Halal Guys','점심','치킨 & 라이스 (또는 치킨 · 양고기 콤보). 흰 소스는 듬뿍, 빨간 소스는 아주 매워요'],
-['Joe Allen','저녁','미트로프 + 매시드 포테이토, 또는 뉴욕 스트립 스테이크 (레드와인 소스)']]],
-['12/23 수',[
-['Jacob\'s Pickles','점심','프라이드 치킨 비스킷 + 피클 모둠'],
-['Veselka','저녁','피에로기 (감자 · 치즈 만두) + 보르시 (비트 수프)']]],
-['12/24 목',[
-['Hudson Eats','점심','여러 가게가 모인 푸드홀. 둘러보고 마음에 드는 곳에서'],
-['북창동 순두부','저녁','순두부찌개 + 갈비 세트']]],
-['12/25 금',[
-['Katz\'s Delicatessen','점심','파스트라미 샌드위치 하나면 충분해요. 피클은 무료']]]];
+const menu={'Joe\'s Pizza':'치즈 또는 페퍼로니 슬라이스. 반으로 접어서 먹어요','Keens Steakhouse':'머튼 찹 (두툼한 양고기 갈빗살 스테이크, 1885년부터 내온 대표 메뉴)','Los Tacos No.1':'아도바다 타코 (양념 돼지고기 + 파인애플)','The Lobster Place':'랍스터 롤 또는 통 랍스터 찜','Via Carota':'톤나렐리 카초 에 페페 (치즈 · 후추 파스타, 약 $27) + 인살라타 베르데 (초록 잎 샐러드, 약 $24). 둘 다 시키면 세금 · 팁 포함 약 $65~70','Juliana\'s':'마르게리타 피자 (석탄 화덕)','Junior\'s':'샌드위치나 식사 메뉴 + 디저트로 뉴욕 치즈케이크','The Halal Guys':'치킨 & 라이스 (또는 치킨 · 양고기 콤보). 흰 소스는 듬뿍, 빨간 소스는 아주 매워요','Joe Allen':'미트로프 + 매시드 포테이토, 또는 뉴욕 스트립 스테이크 (레드와인 소스)','Jacob\'s Pickles':'프라이드 치킨 비스킷 + 피클 모둠','Veselka':'피에로기 (감자 · 치즈 만두) + 보르시 (비트 수프)','Hudson Eats':'여러 가게가 모인 푸드홀. 둘러보고 마음에 드는 곳에서','북창동 순두부 (BCD Tofu House)':'순두부찌개 + 갈비 세트','Katz\'s Delicatessen':'파스트라미 샌드위치 하나면 충분해요. 피클은 무료'};
 const chk=[['네츠 경기','12/21','보유'],['뮤지컬 알라딘 19:00','12/22','예매 완료'],['탑 오브 더 락 17:30','12/19'],['모마 미술관','12/22']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mapA=(name,addr,kind)=>addr?`<a class="map" href="${g(kind?name+', '+addr:addr)}" target="_blank" rel="noopener">${P}<span>${esc(addr)}</span></a>`:'';
 const tagH=k=>k==='food'?'<span class="tag food">식당</span>':k==='lp'?'<span class="tag lp">LP</span>':k==='shop'?'<span class="tag shop">쇼핑</span>':k==='bar'?'<span class="tag bar">바</span>':'';
 const now=new Date();const td=now.getFullYear()===2026&&now.getMonth()===11?now.getDate():0;
-document.getElementById('nav').innerHTML=days.map(x=>`<a href="#d${x.d}" data-d="${x.d}"><span class="bul${x.k?' dk':''}" style="background:${x.c}">${x.d}</span>${x.w}</a>`).join('')+`<a href="#lp"><span class="bul" style="background:var(--ink);color:var(--bg)">LP</span>추천</a><a href="#menu"><span class="bul" style="background:#6CBE45">밥</span>메뉴</a><a href="#book"><span class="bul" style="background:var(--red)">✓</span>예매</a>`;
+document.getElementById('nav').innerHTML=days.map(x=>`<a href="#d${x.d}" data-d="${x.d}"><span class="bul${x.k?' dk':''}" style="background:${x.c}">${x.d}</span>${x.w}</a>`).join('')+`<a href="#lp"><span class="bul" style="background:var(--ink);color:var(--bg)">LP</span>추천</a><a href="#book"><span class="bul" style="background:var(--red)">✓</span>예매</a>`;
 document.getElementById('days').innerHTML=days.map(x=>`<section class="day" id="d${x.d}" style="--c:${x.c}">
 <div class="dh"><span class="bul${x.k?' dk':''}" style="background:${x.c}">${x.d}</span><h2>${esc(x.t)}${x.d===td?'<span class="today">오늘</span>':''}<small>12월 ${x.d}일 ${x.w}요일</small></h2></div>
-<ol class="stops">${x.s.map(([tm,nm,nt,ad,k])=>`<li class="stop ${k||''}"><span class="dot"></span><div class="tm">${esc(tm)}</div><div class="bd"><div class="nm">${esc(nm)}${tagH(k)}</div>${nt?`<div class="nt">${esc(nt)}</div>`:''}${mapA(nm,ad,k)}</div></li>`).join('')}</ol></section>`).join('');
+<ol class="stops">${x.s.map(([tm,nm,nt,ad,k])=>`<li class="stop ${k||''}"><span class="dot"></span><div class="tm">${esc(tm)}</div><div class="bd"><div class="nm">${esc(nm)}${tagH(k)}</div>${nt?`<div class="nt">${esc(nt)}</div>`:''}${menu[nm]?`<div class="mn">추천 메뉴 · ${esc(menu[nm])}</div>`:''}${mapA(nm,ad,k)}</div></li>`).join('')}</ol></section>`).join('');
 document.querySelectorAll('.stop').forEach(li=>{const tm=li.querySelector('.tm'),bd=li.querySelector('.bd');if(innerWidth<700){bd.prepend(tm)}});
-document.getElementById('menulist').innerHTML=menu.map(([h,l])=>`<div class="grp">${esc(h)}</div>`+l.map(([n,t,m])=>`<div class="rec"><div class="nm">${esc(n)} <small>${esc(t)}</small></div><div class="nt">${esc(m)}</div></div>`).join('')).join('');
 document.getElementById('lplist').innerHTML=lp.map(([h,l])=>`<div class="grp">${esc(h)}</div>`+l.map(([n,nt,a])=>`<div class="rec"><div class="nm">${esc(n)}</div><div class="nt">${esc(nt)}</div>${mapA(n,a,'lp')}</div>`).join('')).join('');
 let saved={};try{saved=JSON.parse(localStorage.getItem('nyc-chk')||'{}')}catch(e){}
 document.getElementById('chk').innerHTML=chk.map(([n,d,s],i)=>`<li><input type="checkbox" id="c${i}"${saved[i]||s?' checked':''}><label for="c${i}">${esc(n)}${s?' · '+s:''}</label><b>${d}</b></li>`).join('');
